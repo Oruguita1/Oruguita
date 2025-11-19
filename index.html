@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Borel&display=swap" rel="stylesheet">
+    <title>Para mi Oruguita</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #2b0034;
+            font-family: "Borel", cursive;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #fff;
+        }
+
+        .container {
+            text-align: center;
+            animation: fadeIn 2s ease;
+        }
+
+        .texto {
+            font-size: 1.8rem;
+            color: #ffb6ff;
+            text-shadow: 0 0 8px #ff6dff;
+            animation: pulse 3s infinite ease-in-out;
+            padding: 0 20px;
+        }
+
+        .corazon {
+            display: inline-block;
+            color: #ff4d6d;
+            animation: latido 1.3s infinite ease-in-out;
+        }
+
+        /* Estrellas */
+        .estrella {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: parpadeo 2s infinite alternate;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.01); }
+        }
+
+
+        @keyframes parpadeo {
+            0% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Estrellas generadas con JS -->
+    <script>
+        for (let i = 0; i < 60; i++) {
+            let estrella = document.createElement("div");
+            estrella.className = "estrella";
+            estrella.style.top = Math.random() * 100 + "vh";
+            estrella.style.left = Math.random() * 100 + "vw";
+            estrella.style.animationDuration = (1 + Math.random() * 2) + "s";
+            document.body.appendChild(estrella);
+        }
+    </script>
+
+    <div class="container">
+        <p class="texto">Estoy muy orgulloso de todo el esfuerzo que tu haces, eres increible y unica, estoy aqui para ti, te quiero<span class="corazon">❤</span></p>
+    </div>
+    <audio controls style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);">
+        <source src="TeAmoyMas.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+</body>
+</html>
